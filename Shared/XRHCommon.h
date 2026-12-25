@@ -88,6 +88,7 @@ void XRHRunRefreshers(void);
 
 void XRHInitChargePrompt(void);   // 插上电源时的充电上限弹窗（ChargePrompt.m）
 void XRHInitLowPower(void);       // 低电量模式（LowPower.m）：自动开关
+void XRHLowPowerBacklightChanged(long state);   // 背光变了（1 亮 / 3 全天候显示 / 4 熄），Tweak.x 的 hook 调
 void XRHSyncHighRefresh(void);    // 低电量模式下保持高刷新率的开关传给 backboardd（LowPower.m）
 void XRHInitAlerts(void);         // 提醒（Alerts.m）：插电、到上限、充电慢、偏热、拔线总结、耗电快
 void XRHInitChargeLog(void);      // 充电记录（ChargeLog.m）：每次插拔记一条，设置页「日志」显示

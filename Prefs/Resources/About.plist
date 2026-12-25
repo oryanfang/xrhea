@@ -18,7 +18,7 @@
 			<key>label</key>
 			<string>版本</string>
 			<key>xrhValue</key>
-			<string>0.3.4</string>
+			<string>0.3.5</string>
 			<key>xrhVersion</key>
 			<true/>
 		</dict>
@@ -115,6 +115,14 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>反馈问题</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>xrhOpenDiscord</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Discord</string>
 		</dict>
 		<dict>
 			<key>action</key>

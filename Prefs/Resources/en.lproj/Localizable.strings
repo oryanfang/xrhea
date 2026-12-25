@@ -590,8 +590,8 @@ The alert waits for the current to settle, usually 6–25 seconds.</string>
 	<string>one app uses too much while locked</string>
 	<key>锁屏时开启</key>
 	<string>Turn On When Locked</string>
-	<key>锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；系统充到 80% 时会自动关闭。推荐低于 20% 开启、充到 80% 关闭。</key>
-	<string>Low Power Mode turned on when locked turns off on unlock; turned on while charging, it turns off on unplug. It stays on below the set level. On while charging, background activity drops, so charging is faster and cooler; the system turns it off at 80%. Recommended: on below 20%, off at 80%.</string>
+	<key>锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；打开后充电期间一直保持，「充电后关闭」不起作用。推荐低于 20% 开启、充到 80% 关闭。</key>
+	<string>Low Power Mode turned on when locked turns off on unlock; turned on while charging, it turns off on unplug. It stays on below the set level. On while charging, background activity drops, so charging is faster and cooler; it stays on the whole time and "Turn Off When Charged" has no effect. Recommended: on below 20%, off at 80%.</string>
 	<key>锁屏时最多：%@</key>
 	<string>Most while locked: %@</string>
 	<key>锁屏每小时 &gt; 3%</key>

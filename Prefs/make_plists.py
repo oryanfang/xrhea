@@ -110,7 +110,7 @@ PAGES["Optimize"] = ("优化", [
 
 # 低电量模式：自动开关在 SpringBoard（Tweak/LowPower.m）；保持高刷新率在 backboardd（Backboard/Tweak.x），开关由 SpringBoard 用 Darwin 通知状态值传过去
 PAGES["LowPower"] = ("低电量模式", [
-    group("自动开关", "锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；系统充到 80% 时会自动关闭。推荐低于 20% 开启、充到 80% 关闭。"),
+    group("自动开关", "锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；打开后充电期间一直保持，「充电后关闭」不起作用。推荐低于 20% 开启、充到 80% 关闭。"),
     dict(switch("低电量时开启", "lpmBelowOn", False), xrhNote="低于设定电量时", height=52),
     dict(slider("电量", "lpmBelow", 20, 0, 100, "level", 2, requires="lpmBelowOn", step=5), height=52),
     dict(switch("充电后关闭", "lpmOffOn", False), xrhNote="充到设定电量时", height=52),
@@ -212,6 +212,7 @@ PAGES["About"] = ("关于", [
     group("软件源与反馈", "软件源地址：https://oryanfang.github.io/repo/\n「复制问题信息」会复制 xrhea 版本、iOS 版本、机型、改过的设置和最近的插电与提醒记录，可以贴进反馈里。\n「重启记录」只有开机时间和系统崩溃原因，不含 App 和使用信息。"),
     button("软件源", "xrhOpenRepo"),
     button("反馈问题", "xrhOpenIssues"),
+    button("Discord", "xrhOpenDiscord"),
     button("复制问题信息", "xrhCopyInfo"),
     # 重启记录：xrhead 写的 restarts.plist（开机时间 + panic 原因），弹窗显示、可复制
     button("重启记录", "xrhRestarts"),
@@ -379,7 +380,7 @@ EN = {
     "直充": "Bypass Charging",
     "边充边玩直充": "Bypass While Gaming",
     "锁屏时单个 App 占比过高": "one app uses too much while locked",
-    "锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；系统充到 80% 时会自动关闭。推荐低于 20% 开启、充到 80% 关闭。": "Low Power Mode turned on when locked turns off on unlock; turned on while charging, it turns off on unplug. It stays on below the set level. On while charging, background activity drops, so charging is faster and cooler; the system turns it off at 80%. Recommended: on below 20%, off at 80%.",
+    "锁屏时开启的低电量模式在解锁后关闭，充电时开启的在拔线后关闭；电量低于设定值时保持开启。充电时开启可减少后台活动，充电更快、温度更低；打开后充电期间一直保持，「充电后关闭」不起作用。推荐低于 20% 开启、充到 80% 关闭。": "Low Power Mode turned on when locked turns off on unlock; turned on while charging, it turns off on unplug. It stays on below the set level. On while charging, background activity drops, so charging is faster and cooler; it stays on the whole time and \"Turn Off When Charged\" has no effect. Recommended: on below 20%, off at 80%.",
     "高负载时": "under heavy load",
     "直充中": "Bypassing",
     "未触发": "Inactive",

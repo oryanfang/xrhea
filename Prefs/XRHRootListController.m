@@ -14,6 +14,8 @@ NSInteger gXRHPrefsLanguage = -1;
 
 // 公开仓库：反馈（Issues）和检查更新（Releases）都用它
 static NSString *const kXRHRepo = @"oryanfang/xrhea";
+// 经软件源里的跳转页打开，换邀请链接时只改那一页，不用发新版
+static NSString *const kXRHDiscordURL = @"https://oryanfang.github.io/repo/discord/";
 // 软件源（GitHub Pages）
 static NSString *const kXRHSourceURL = @"https://oryanfang.github.io/repo/";
 // 关于页「捐赠」：都显示微信赞赏码页（外国人的微信可以绑 Visa / Mastercard 付款）；以后开了 Ko-fi 就填这里，英文界面改成打开 Ko-fi
@@ -444,6 +446,10 @@ static BOOL XRHVersionNewer(NSString *a, NSString *b) {
         return;
     }
     [self.navigationController pushViewController:[XRHDonateController new] animated:YES];
+}
+
+- (void)xrhOpenDiscord {
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:kXRHDiscordURL] options:@{} completionHandler:nil];
 }
 
 - (void)xrhOpenIssues {

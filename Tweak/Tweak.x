@@ -6,6 +6,21 @@
 
 static BOOL gModulesLoaded = NO;
 
+// 背光变化：低电量模式的「锁屏时开启」用它分辨真的锁屏和只拉下通知中心（LowPower.m）
+@interface SBBacklightController : NSObject
+@end
+
+%group XRHBacklight
+%hook SBBacklightController
+
+- (void)_notifyObserversDidTransitionToBacklightState:(long long)state source:(long long)source {
+    %orig;
+    XRHLowPowerBacklightChanged((long)state);
+}
+
+%end
+%end
+
 static void XRHPrefsChanged(CFNotificationCenterRef center, void *observer,
                             CFStringRef name, const void *object, CFDictionaryRef userInfo) {
     [[XRHPrefs shared] reload];
@@ -38,6 +53,7 @@ static void XRHPrefsChanged(CFNotificationCenterRef center, void *observer,
         XRHInitChargePrompt();
         XRHInitAlerts();
         XRHInitLowPower();
+        if (XRHClassResponds("SBBacklightController", @[@"_notifyObserversDidTransitionToBacklightState:source:"])) %init(XRHBacklight);
         XRHInitChargeLog();
         gModulesLoaded = YES;
 
